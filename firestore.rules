@@ -1,0 +1,131 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions for authentication and authorization
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+    
+    function hasValidUserData() {
+      return request.auth != null 
+        && request.auth.uid != null
+        && request.auth.uid.size() > 0;
+    }
+    
+    // Users collection - users can only access their own data
+    match /users/{userId} {
+      allow read: if isAuthenticated() && isOwner(userId);
+      
+      // Allow creation of new user documents
+      allow create: if isAuthenticated() && isOwner(userId);
+      
+      // Allow updates but prevent coin manipulation
+      // Users can only DECREASE coins (deduction) or keep them same
+      // Only server/admin can INCREASE coins (via subscription)
+      allow update: if isAuthenticated() && isOwner(userId)
+        && (
+          // Coins can only decrease or stay the same (client-side deduction)
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['coins'])
+          || request.resource.data.coins <= resource.data.coins
+        );
+      
+      // User can read their own subcollections (transactions, etc)
+      match /{subcollection=**} {
+        allow read: if isAuthenticated() && isOwner(userId);
+        allow write: if isAuthenticated() && isOwner(userId);
+      }
+    }
+    
+  // Guides collection - public read, authenticated write with proper ownership
+    match /guides/{guideId} {
+      // Anyone can read published guides for caching and sharing
+      allow read: if true;
+      
+      // Only authenticated users can create guides
+      allow create: if isAuthenticated() 
+        && hasValidUserData()
+      && request.resource.data.creatorId == request.auth.uid;
+      
+      // Only the creator can update their own guides
+      allow update: if isAuthenticated() 
+      && isOwner(resource.data.creatorId);
+      
+      // Only the creator or admin can delete guides
+      allow delete: if isAuthenticated() 
+      && isOwner(resource.data.creatorId);
+      
+      // Likes subcollection - authenticated users can like/unlike
+      match /likes/{likeId} {
+        allow read: if true; // Public read for like counts
+        allow create: if isAuthenticated() 
+          && hasValidUserData()
+          && request.resource.data.userId == request.auth.uid;
+        allow delete: if isAuthenticated() 
+          && isOwner(resource.data.userId);
+      }
+      
+      // Comments subcollection - authenticated users can comment
+      match /comments/{commentId} {
+        allow read: if true; // Public read for comments display
+        allow create: if isAuthenticated() 
+          && hasValidUserData()
+          && request.resource.data.userId == request.auth.uid;
+        allow update: if isAuthenticated() 
+          && isOwner(resource.data.userId);
+        allow delete: if isAuthenticated() 
+      && (isOwner(resource.data.userId) || isOwner(get(/databases/$(database)/documents/guides/$(guideId)).data.creatorId));
+      }
+      
+      // Shares subcollection - public read, authenticated write
+      match /shares/{shareId} {
+        allow read: if true; // Public read for share counts
+        allow create: if isAuthenticated() && hasValidUserData();
+      }
+    }
+    
+    // Cache collection - system-managed, read-only for clients
+    match /cache/{cacheId} {
+      allow read: if true; // Public read for cached guide data
+      allow write: if false; // Only server can write cache data
+    }
+    
+    // Analytics collection - system-managed only
+    match /analytics/{document=**} {
+      allow read, write: if false; // Only server-side functions can access
+    }
+    
+    // Admin collection - admin users only
+    match /admin/{document=**} {
+      allow read, write: if isAuthenticated() 
+        && hasValidUserData()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Subscription and billing data - user-specific access
+    match /subscriptions/{userId} {
+      allow read, write: if isAuthenticated() && isOwner(userId);
+    }
+    
+    // User activity logs - user-specific read, system write
+    match /userActivity/{userId} {
+      allow read: if isAuthenticated() && isOwner(userId);
+      allow write: if false; // Only server-side functions can write activity logs
+      
+      match /{subcollection=**} {
+        allow read: if isAuthenticated() && isOwner(userId);
+        allow write: if false;
+      }
+    }
+    
+    // Default deny all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

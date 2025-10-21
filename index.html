@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your Local Guide - AI-powered restaurant discovery. Create personalized dining guides with curated recommendations and hidden gems.">
+    <title>Your Local Guide - AI-Powered Restaurant Discovery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="./index.css">
+    <link rel="stylesheet" href="./home-modern.css">
+    <link rel="stylesheet" href="./search-modern.css">
+    <link rel="stylesheet" href="./guides-modern.css">
+</head>
+<body>
+    <!-- Skip link for screen readers -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <header role="banner">
+        <div class="header-container">
+            <a href="#" class="site-title-link" data-view="home">
+                <h1 class="site-title">Your Local Guide</h1>
+            </a>
+            <div class="header-right">
+                <nav class="desktop-nav" role="navigation" aria-label="Main navigation">
+                    <button data-view="home" class="nav-button active">Home</button>
+                    <button data-view="search" class="nav-button">Search</button>
+                    <button data-view="explore" class="nav-button">Local Guides</button>
+                    <button data-view="my-guides" class="nav-button">My Guides</button>
+                </nav>
+                 <div id="token-container" class="token-container"></div>
+                <div id="auth-container" class="desktop-auth"></div>
+                <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="Open mobile menu" aria-expanded="false">
+                    <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24" aria-hidden="true"><path d="M0 0h24v24H0z" fill="none"/><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+                    <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24" aria-hidden="true"><path d="M0 0h24v24H0z" fill="none"/><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="mobile-nav-container" class="mobile-nav-container">
+        <nav id="mobile-nav" class="mobile-nav" role="navigation" aria-label="Mobile navigation">
+            <button data-view="home" class="nav-button active">Home</button>
+            <button data-view="search" class="nav-button">Search</button>
+            <button data-view="explore" class="nav-button">Local Guides</button>
+            <button data-view="my-guides" class="nav-button">My Guides</button>
+        </nav>
+        <div id="mobile-auth-container"></div>
+    </div>
+
+    <main role="main" id="main-content">
+        <div id="home-view" class="view">
+            <!-- Photoroom-Style Hero Section -->
+            <section class="photoroom-hero">
+                <div class="photoroom-container">
+                    <!-- Left: Phone Mockup -->
+                    <div class="hero-visual left">
+                        <div class="phone-mockup">
+                            <div class="phone-frame">
+                                <div class="phone-notch"></div>
+                                <div class="phone-screen">
+                                    <div class="app-preview">
+                                        <div class="preview-header">
+                                            <span class="preview-title">Your Guide</span>
+                                        </div>
+                                        <div class="preview-search">
+                                            <span>🔍 Milan, Italy</span>
+                                        </div>
+                                        <div class="preview-cards">
+                                            <div class="preview-card">
+                                                <div class="card-image" style="background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);"></div>
+                                                <div class="card-info">
+                                                    <div class="card-title"></div>
+                                                    <div class="card-subtitle"></div>
+                                                </div>
+                                            </div>
+                                            <div class="preview-card">
+                                                <div class="card-image" style="background: linear-gradient(135deg, #FF6B6B 0%, #FF4444 100%);"></div>
+                                                <div class="card-info">
+                                                    <div class="card-title"></div>
+                                                    <div class="card-subtitle"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Center: Main Content -->
+                    <div class="hero-main-content">
+                        <h1 class="photoroom-heading">
+                            Find perfect restaurants<br>
+                            that match your vibe
+                        </h1>
+                        <p class="photoroom-subheading">
+                            AI-powered guides that surface hidden gems, skip tourist traps,<br>
+                            and get you from "where should we eat?" to reservations in 60 seconds.
+                        </p>
+                        <button id="home-cta-button" class="photoroom-cta">
+                            Start creating for free
+                        </button>
+                        <p class="photoroom-trust">3 free guides per month • Sign up required</p>
+                    </div>
+                    
+                    <!-- Right: Floating Visual Elements -->
+                    <div class="hero-visual right">
+                        <div class="floating-cards">
+                            <div class="float-card card-1">
+                                <div class="float-emoji">🍕</div>
+                                <span class="float-label">Best Pizza</span>
+                            </div>
+                            <div class="float-card card-2">
+                                <div class="float-emoji">🍜</div>
+                                <span class="float-label">Top Ramen</span>
+                            </div>
+                            <div class="float-card card-3">
+                                <div class="float-emoji">🍔</div>
+                                <span class="float-label">Hidden Gems</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Social Proof Badges -->
+                <div class="social-proof-badges">
+                    <div class="badge-item">
+                        <span class="badge-icon">⭐</span>
+                        <span class="badge-text">4.9/5 Rating</span>
+                    </div>
+                    <div class="badge-divider"></div>
+                    <div class="badge-item">
+                        <span class="badge-icon">🎯</span>
+                        <span class="badge-text">12,000+ Guides Created</span>
+                    </div>
+                    <div class="badge-divider"></div>
+                    <div class="badge-item">
+                        <span class="badge-icon">⚡</span>
+                        <span class="badge-text">60-Second Results</span>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Pain Points Section (PAS Framework: Problem-Agitate-Solution) -->
+            <section class="pain-section">
+                <div class="pain-container">
+                    <div class="pain-header">
+                        <span class="section-label">The Problem</span>
+                        <h2>Planning Dinner Shouldn't Feel Like<br><span class="highlight-red">A Part-Time Job</span></h2>
+                    </div>
+                    
+                    <div class="pain-grid">
+                        <div class="pain-card">
+                            <div class="pain-icon">😫</div>
+                            <h3>Analysis Paralysis</h3>
+                            <p>Scrolling through 500 Google reviews, 12 TikToks, and 8 blog posts just to pick one restaurant. <strong>Hours wasted. Still uncertain.</strong></p>
+                        </div>
+                        
+                        <div class="pain-card">
+                            <div class="pain-icon">🎭</div>
+                            <h3>Tourist Trap Roulette</h3>
+                            <p>That "authentic local spot" you found? It's on every influencer's Instagram. You wanted hidden gems, not <strong>overpriced disappointment.</strong></p>
+                        </div>
+                        
+                        <div class="pain-card">
+                            <div class="pain-icon">😰</div>
+                            <h3>High-Stakes Guessing</h3>
+                            <p>Client dinner. Anniversary date. Friends visiting from abroad. The pressure is real. <strong>One bad pick ruins everything.</strong></p>
+                        </div>
+                        
+                        <div class="pain-card">
+                            <div class="pain-icon">🤷</div>
+                            <h3>Generic "Best Of" Lists</h3>
+                            <p>"Top 50 Restaurants in NYC!" Great. But which one is perfect for <strong>your vibe, your budget, your occasion?</strong> Lists don't care.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="pain-cta">
+                        <p class="pain-realization">"There has to be a better way..."</p>
+                        <div class="arrow-down">↓</div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Solution Section (Unique Value Proposition) -->
+            <section class="solution-section">
+                <div class="solution-container">
+                    <span class="section-label light">Introducing</span>
+                    <h2 class="solution-title">Your Personal Restaurant<br>Intelligence Agent</h2>
+                    <p class="solution-subtitle">
+                        Imagine having a food-obsessed friend who's eaten everywhere, <br>
+                        remembers your preferences, and gives you the perfect answer in 60 seconds.<br>
+                        <strong>That's what we built.</strong>
+                    </p>
+                    
+                    <div class="solution-grid">
+                        <div class="solution-feature">
+                            <div class="feature-icon-modern">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <h3>Hyper-Personalized</h3>
+                            <p>Not "top 10 restaurants." <strong>Top 10 for YOU</strong> — your budget, vibe, dietary needs, and occasion.</p>
+                        </div>
+                        
+                        <div class="solution-feature">
+                            <div class="feature-icon-modern">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <h3>60-Second Results</h3>
+                            <p>AI does the research you'd spend <strong>3 hours doing</strong>. Fresh, comprehensive, instant.</p>
+                        </div>
+                        
+                        <div class="solution-feature">
+                            <div class="feature-icon-modern">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M22 11l-3-3m0 0l-3 3m3-3v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <h3>Hidden Gem Radar</h3>
+                            <p>AI trained to find <strong>local favorites</strong>, not Instagrammer bait. Real, authentic, underrated.</p>
+                        </div>
+                        
+                        <div class="solution-feature">
+                            <div class="feature-icon-modern">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M3 9h18M9 3v18" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="15" cy="15" r="2" fill="currentColor"/>
+                                </svg>
+                            </div>
+                            <h3>Full Context</h3>
+                            <p>Not just names. Get <strong>dish recommendations, vibes, price ranges, and insider tips</strong> for each spot.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Block 3: Why We're Different -->
+                        <!-- How It Works Section (Simplicity) -->
+            <section class="how-section">
+                <div class="how-container">
+                    <span class="section-label">Simple Process</span>
+                    <h2>From "Where Should We Eat?"<br>To <span class="gradient-text">Perfect Reservations</span> in 3 Steps</h2>
+                    
+                    <div class="steps-timeline">
+                        <div class="step-card" data-step="1">
+                            <div class="step-icon">📝</div>
+                            <div class="step-number">01</div>
+                            <h3>Tell us where and what</h3>
+                            <p>Enter your city and preferences</p>
+                        </div>
+                        
+                        <div class="step-connector">
+                            <svg viewBox="0 0 24 24" class="arrow-icon">
+                                <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+                            </svg>
+                        </div>
+                        
+                        <div class="step-card" data-step="2">
+                            <div class="step-icon">✨</div>
+                            <div class="step-number">02</div>
+                            <h3>AI analyzes thousands</h3>
+                            <p>We filter and rank the best matches</p>
+                        </div>
+                        
+                        <div class="step-connector">
+                            <svg viewBox="0 0 24 24" class="arrow-icon">
+                                <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+                            </svg>
+                        </div>
+                        
+                        <div class="step-card" data-step="3">
+                            <div class="step-icon">🎯</div>
+                            <div class="step-number">03</div>
+                            <h3>Get your perfect guide</h3>
+                            <p>21 curated restaurants in 60 seconds</p>
+                        </div>
+                    </div>
+                    
+                    <div class="how-cta">
+                        <button id="how-cta-button" class="photoroom-cta">
+                            Try It Now — It's Free
+                        </button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Social Proof Section (Testimonials with Emotion) -->
+            <section class="social-proof-section">
+                <div class="social-container">
+                    <span class="section-label">Real Results</span>
+                    <h2>Join Thousands Who've Stopped<br>Wasting Time on Restaurant Research</h2>
+                    
+                    <div class="testimonials-grid">
+                        <div class="testimonial-card featured">
+                            <div class="testimonial-header">
+                                <img src="https://i.pravatar.cc/150?img=1" alt="Anna Rodriguez avatar" class="testimonial-avatar">
+                                <div class="testimonial-meta">
+                                    <strong>Anna Rodriguez</strong>
+                                    <span>Event Planner, NYC</span>
+                                </div>
+                                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                            </div>
+                            <p class="testimonial-text">
+                                "I was planning a client dinner for 12 people with <strong>3 different dietary restrictions</strong> and had 20 minutes to figure it out. This tool found the perfect spot in <strong>60 seconds</strong>. The client asked how I knew about it — I just smiled and said 'I have my sources.' 😏"
+                            </p>
+                            <div class="testimonial-result">
+                                <span class="result-badge">Saved 3+ hours</span>
+                                <span class="result-badge">Perfect match found</span>
+                            </div>
+                        </div>
+                        
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <img src="https://i.pravatar.cc/150?img=12" alt="Marcus Chen avatar" class="testimonial-avatar">
+                                <div class="testimonial-meta">
+                                    <strong>Marcus Chen</strong>
+                                    <span>Business Traveler</span>
+                                </div>
+                                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                            </div>
+                            <p class="testimonial-text">
+                                "I'm in a different city every week. Before this, I'd waste my hotel lobby time scrolling reviews. Now? <strong>60 seconds, done.</strong> Found an incredible hidden sushi spot in Osaka that wasn't on any list. Worth signing up for!"
+                            </p>
+                        </div>
+                        
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <img src="https://i.pravatar.cc/150?img=5" alt="Laura Kim avatar" class="testimonial-avatar">
+                                <div class="testimonial-meta">
+                                    <strong>Laura Kim</strong>
+                                    <span>Food Blogger</span>
+                                </div>
+                                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                            </div>
+                            <p class="testimonial-text">
+                                "The 'food story' feature is <strong>gold for content creators</strong>. I get insider details about each restaurant's signature dishes and history. My followers are obsessed. This is my secret weapon."
+                            </p>
+                        </div>
+                        
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <img src="https://i.pravatar.cc/150?img=33" alt="James Park avatar" class="testimonial-avatar">
+                                <div class="testimonial-meta">
+                                    <strong>James Park</strong>
+                                    <span>First Date Survivor</span>
+                                </div>
+                                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                            </div>
+                            <p class="testimonial-text">
+                                "Had a first date in 2 hours, zero plan. This found a <strong>cozy wine bar with great small plates</strong> that wasn't too loud or too quiet. Date went great. We're engaged now. Thanks AI! 💍"
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="trust-stats">
+                        <div class="stat">
+                            <strong>12,000+</strong>
+                            <span>Guides Created</span>
+                        </div>
+                        <div class="stat">
+                            <strong>4.9/5</strong>
+                            <span>Average Rating</span>
+                        </div>
+                        <div class="stat">
+                            <strong>3 Free</strong>
+                            <span>Guides Per Month</span>
+                        </div>
+                        <div class="stat">
+                            <strong>60 sec</strong>
+                            <span>Average Time</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ Section (Objection Handling) -->
+            <section class="faq-section-modern">
+                <div class="faq-container-modern">
+                    <span class="section-label">Questions?</span>
+                    <h2>Everything You're Wondering<br>(Before You Hit That Button)</h2>
+                    
+                    <div class="faq-grid">
+                        <details class="faq-modern" open>
+                            <summary>
+                                <span class="faq-question">How is this different from Google/Yelp?</span>
+                                <span class="faq-icon">+</span>
+                            </summary>
+                            <div class="faq-answer">
+                                <p>Google gives you <strong>everything</strong>. We give you <strong>exactly what you need</strong>. Our AI filters out tourist traps, prioritizes your specific vibe/budget/occasion, and gives you context (recommended dishes, insider tips, ambiance) that reviews don't.</p>
+                                <p><strong>Think of it as:</strong> Google is a library. We're the librarian who hands you the 3 perfect books.</p>
+                            </div>
+                        </details>
+                        
+                        <details class="faq-modern">
+                            <summary>
+                                <span class="faq-question">Why does it cost money?</span>
+                                <span class="faq-icon">+</span>
+                            </summary>
+                            <div class="faq-answer">
+                                <p>We offer <strong>3 free guides per month</strong> to every signed-up user. This covers the AI processing costs while keeping the service accessible.</p>
+                                <p>Need more? Additional guides are available through affordable subscription plans. No ads, no upsells, just straightforward access to amazing restaurant recommendations.</p>
+                            </div>
+                        </details>
+                        
+                        <details class="faq-modern">
+                            <summary>
+                                <span class="faq-question">What cities does this work for?</span>
+                                <span class="faq-icon">+</span>
+                            </summary>
+                            <div class="faq-answer">
+                                <p><strong>Any city in the world.</strong> Seriously. Tokyo, Paris, Tulsa, Lagos, Reykjavik. The AI analyzes global data sources in real-time.</p>
+                                <p>Best results for major metros (more data available), but we've been surprised by incredible hidden gem finds in smaller cities.</p>
+                            </div>
+                        </details>
+                        
+                        <details class="faq-modern">
+                            <summary>
+                                <span class="faq-question">How accurate are the recommendations?</span>
+                                <span class="faq-icon">+</span>
+                            </summary>
+                            <div class="faq-answer">
+                                <p>Our AI synthesizes thousands of reviews, blogs, and local sources to understand each restaurant's true vibe. We've had <strong>4.9/5 stars</strong> from users on "perfect match" accuracy.</p>
+                                <p><strong>Not perfect</strong> (restaurants close, vibes change), but we're orders of magnitude better than random Googling.</p>
+                            </div>
+                        </details>
+                        
+                        <details class="faq-modern">
+                            <summary>
+                                <span class="faq-question">Can I save/share my guides?</span>
+                                <span class="faq-icon">+</span>
+                            </summary>
+                            <div class="faq-answer">
+                                <p><strong>Yes!</strong> Every guide gets a unique shareable link. Send it to friends, save it to your Notes app, bookmark it for your trip.</p>
+                                <p>Sign in (free) to save guides to your personal library and access them anytime.</p>
+                            </div>
+                        </details>
+                        
+                        <details class="faq-modern">
+                            <summary>
+                                <span class="faq-question">What if I don't like the results?</span>
+                                <span class="faq-icon">+</span>
+                            </summary>
+                            <div class="faq-answer">
+                                <p>Click "Find More" to get 5 additional recommendations based on what you've already seen. Or adjust your filters and generate a new guide.</p>
+                                <p><strong>Pro tip:</strong> Be specific! "Romantic date spot, $$, Italian" gets better results than just "Italian restaurants."</p>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Final CTA Section (Urgency + Simplicity) -->
+            <section class="final-cta-modern">
+                <div class="cta-content">
+                    <div class="cta-badge">
+                        <span>🎯</span>
+                        <span>Free Account • 3 Guides/Month</span>
+                    </div>
+                    <h2>Stop Overthinking.<br>Start Eating Better.</h2>
+                    <p class="cta-subtitle">
+                        You're <strong>one click away</strong> from never wasting 3 hours researching restaurants again.<br>
+                        First guide is on us. See what 12,000+ people already discovered.
+                    </p>
+                    <button id="final-cta-button" class="photoroom-cta">
+                        Create Your Free Guide Now
+                    </button>
+                    <p class="cta-trust">✨ 3 free guides/month • ⚡ 60-second results • 🔐 Sign up required</p>
+                </div>
+                <div class="cta-decoration">
+                    <div class="float-emoji">🍕</div>
+                    <div class="float-emoji delay-1">🍜</div>
+                    <div class="float-emoji delay-2">🍔</div>
+                    <div class="float-emoji delay-3">🍣</div>
+                </div>
+            </section>
+        </div>
+
+        <div id="search-view" class="view" hidden>
+            <div id="search-panel" class="modern-search-panel">
+                <div class="search-header">
+                    <h2 class="search-main-title">Create Your Perfect Guide</h2>
+                    <p class="search-subtitle">Tell us what you're looking for and we'll find the best restaurants for you</p>
+                </div>
+
+                <form id="search-form" role="form" aria-label="Restaurant guide search form">
+                    <!-- Location Section -->
+                    <div class="search-section" data-section="location">
+                        <div class="section-icon">📍</div>
+                        <div class="section-content">
+                            <h3 class="search-section-title">Where are you going?</h3>
+                            <div class="form-group">
+                                <div class="input-with-button">
+                                    <input type="text" id="city-input" name="city" placeholder="Enter city name (e.g., San Francisco)" required aria-describedby="location-message" class="modern-input">
+                                    <button type="button" id="use-location-btn" class="location-button" aria-label="Use my current location">
+                                        <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 0 24 24" width="20px" fill="currentColor"><path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3c-.46-4.17-3.77-7.48-7.94-7.94V1h-2v2.06C6.83 3.52 3.52 6.83 3.06 11H1v2h2.06c.46 4.17 3.77 7.48 7.94 7.94V23h2v-2.06c4.17-.46 7.48-3.77 7.94-7.94H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+                                    </button>
+                                </div>
+                                <p id="location-message" class="location-message" role="status" aria-live="polite"></p>
+                                <button type="submit" id="quick-create-button" class="quick-create-button">
+                                    <span>Create Guide</span>
+                                    <svg viewBox="0 0 24 24" class="button-arrow" fill="currentColor">
+                                        <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preferences Section -->
+                    <div class="search-section" data-section="preferences">
+                        <div class="section-icon">🍽️</div>
+                        <div class="section-content">
+                            <h3 class="search-section-title">What are you craving? <span class="optional-badge">Optional</span></h3>
+                            <div class="form-group">
+                                <input type="text" id="dish-input" name="dish" placeholder="Cuisine or dish (e.g., sushi, pasta, tacos)" class="modern-input">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filters Section -->
+                    <div class="search-section expandable" data-section="filters">
+                        <div class="section-icon">⚙️</div>
+                        <div class="section-content">
+                            <h3 class="search-section-title">Filter your results <span class="optional-badge">Optional</span></h3>
+                            
+                            <div class="filter-grid">
+                                <!-- Price Range -->
+                                <div class="filter-group">
+                                    <label class="filter-label">💰 Price Range</label>
+                                    <div class="chip-group" role="radiogroup">
+                                        <label class="chip-option">
+                                            <input type="radio" name="price" value="" checked>
+                                            <span class="chip">Any</span>
+                                        </label>
+                                        <label class="chip-option">
+                                            <input type="radio" name="price" value="$">
+                                            <span class="chip">$</span>
+                                        </label>
+                                        <label class="chip-option">
+                                            <input type="radio" name="price" value="$$">
+                                            <span class="chip">$$</span>
+                                        </label>
+                                        <label class="chip-option">
+                                            <input type="radio" name="price" value="$$$">
+                                            <span class="chip">$$$</span>
+                                        </label>
+                                        <label class="chip-option">
+                                            <input type="radio" name="price" value="$$$$">
+                                            <span class="chip">$$$$</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Audience Type -->
+                                <div class="filter-group">
+                                    <label class="filter-label">👥 Audience</label>
+                                    <div class="chip-group" role="radiogroup">
+                                        <label class="chip-option">
+                                            <input type="radio" name="audience" value="" checked>
+                                            <span class="chip">Any</span>
+                                        </label>
+                                        <label class="chip-option">
+                                            <input type="radio" name="audience" value="Local">
+                                            <span class="chip">Local favorites</span>
+                                        </label>
+                                        <label class="chip-option">
+                                            <input type="radio" name="audience" value="International">
+                                            <span class="chip">Tourist-friendly</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Dietary -->
+                                <div class="filter-group">
+                                    <label class="filter-label">🥗 Dietary</label>
+                                    <div class="chip-group">
+                                        <label class="chip-option">
+                                            <input type="checkbox" name="diet" value="Vegetarian">
+                                            <span class="chip">Vegetarian</span>
+                                        </label>
+                                        <label class="chip-option">
+                                            <input type="checkbox" name="diet" value="Vegan">
+                                            <span class="chip">Vegan</span>
+                                        </label>
+                                        <label class="chip-option">
+                                            <input type="checkbox" name="diet" value="Gluten-Free">
+                                            <span class="chip">Gluten-Free</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Vibe -->
+                                <div class="filter-group full-width">
+                                    <label class="filter-label">✨ Vibe</label>
+                                    <div class="chip-group">
+                                        <label class="chip-option">
+                                            <input type="checkbox" name="vibe" value="Casual">
+                                            <span class="chip">Casual</span>
+                                        </label>
+                                        <label class="chip-option">
+                                            <input type="checkbox" name="vibe" value="Upscale">
+                                            <span class="chip">Upscale</span>
+                                        </label>
+                                        <label class="chip-option">
+                                            <input type="checkbox" name="vibe" value="Quiet">
+                                            <span class="chip">Quiet</span>
+                                        </label>
+                                        <label class="chip-option">
+                                            <input type="checkbox" name="vibe" value="Lively">
+                                            <span class="chip">Lively</span>
+                                        </label>
+                                        <label class="chip-option">
+                                            <input type="checkbox" name="vibe" value="Child-Friendly">
+                                            <span class="chip">Family-friendly</span>
+                                        </label>
+                                        <label class="chip-option">
+                                            <input type="checkbox" name="vibe" value="Cozy">
+                                            <span class="chip">Cozy</span>
+                                        </label>
+                                        <label class="chip-option">
+                                            <input type="checkbox" name="vibe" value="Hidden Gem">
+                                            <span class="chip">Hidden Gem</span>
+                                        </label>
+                                        <label class="chip-option">
+                                            <input type="checkbox" name="vibe" value="Outdoor Seating">
+                                            <span class="chip">Outdoor</span>
+                                        </label>
+                                        <label class="chip-option">
+                                            <input type="checkbox" name="vibe" value="Scenic View">
+                                            <span class="chip">Scenic View</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="search-submit-container centered">
+                        <button type="submit" id="search-submit-button" class="photoroom-cta large">
+                            <span>Create My Guide</span>
+                            <svg viewBox="0 0 24 24" class="button-arrow" fill="currentColor">
+                                <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="results-container" hidden>
+                <div class="results-header">
+                    <h2 id="guide-title">Your Custom Guide</h2>
+                    <div class="results-header-actions">
+                         <button id="like-button" class="button-secondary" aria-label="Like Guide" disabled>
+                            <svg class="like-icon-outline" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></svg>
+                            <svg class="like-icon-filled" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                            <span id="like-count">0</span>
+                        </button>
+                         <button id="share-button" class="button-secondary" aria-label="Share Guide" disabled>
+                            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="currentColor"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3s3-1.34 3-3-1.34-3-3-3z"/></svg>
+                            <span>Share</span>
+                        </button>
+                        <button id="new-guide-button" class="button-primary">Create New Guide</button>
+                    </div>
+                </div>
+                 <p id="guide-description" class="guide-description"></p>
+                 <div id="guide-content">
+                 </div>
+                 <div id="grounding-sources-container" class="sources-container" hidden>
+                    <h4>Sources</h4>
+                    <p>This guide was informed by information from the following web sources:</p>
+                    <ul id="grounding-sources-list"></ul>
+                </div>
+                 <div class="find-more-container">
+                    <button id="find-more-button" class="button-secondary" hidden>
+                        <div class="button-content">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24"><path d="M0 0h24v24H0z" fill="none"/><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                            <span>Find More</span>
+                        </div>
+                        <div class="loader-small"></div>
+                    </button>
+                 </div>
+
+                 <div id="comments-section" class="comments-section" hidden>
+                    <h3>Comments</h3>
+                    <div id="comments-list">
+                    </div>
+                    <form id="comment-form">
+                        <div class="comment-input-container">
+                            <img id="comment-user-avatar" src="" alt="Your avatar" class="user-avatar">
+                            <textarea id="comment-input" name="comment" placeholder="Add a comment..." required></textarea>
+                        </div>
+                        <div class="comment-form-actions">
+                            <p id="comment-login-prompt" hidden>Please log in to post a comment.</p>
+                            <button type="submit" id="comment-submit-btn" class="button-primary">Post Comment</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Local Guides View - All Community Guides -->
+        <div id="explore-view" class="view" hidden>
+            <div class="guides-header">
+                <div class="guides-title-section">
+                    <h2>🗺️ Local Guides</h2>
+                    <p>Discover curated restaurant guides from our community</p>
+                </div>
+            </div>
+
+            <div class="guides-container">
+                <div class="guides-section">
+                    <div id="explore-content" class="guides-grid">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Guides View - User's Personal Guides -->
+        <div id="my-guides-view" class="view" hidden>
+            <div class="guides-header">
+                <div class="guides-title-section">
+                    <h2>✨ My Guides</h2>
+                    <p>Your personal collection of curated restaurant guides</p>
+                </div>
+            </div>
+
+            <div class="guides-container">
+                <div class="guides-section">
+                    <div id="my-guides-content" class="guides-grid">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subscription/Store View -->
+        <div id="store-view" class="view" hidden>
+            <div class="store-header">
+                <div class="coin-icon-large">🪙</div>
+                <h2>Choose Your Plan</h2>
+                <p class="store-subtitle">Select a plan to start discovering amazing restaurants</p>
+            </div>
+            
+            <div id="subscription-packages" class="subscription-packages">
+                <!-- Plans will be dynamically rendered here -->
+            </div>
+
+            <div class="pricing-details">
+                <h3>💰 Coin Costs</h3>
+                <div class="cost-breakdown">
+                    <div class="cost-item">
+                        <span class="cost-icon">🗺️</span>
+                        <div class="cost-info">
+                            <strong>Full Guide</strong>
+                            <span>100 coins</span>
+                        </div>
+                        <p>Complete curated guide with 20+ restaurants</p>
+                    </div>
+                    <div class="cost-item">
+                        <span class="cost-icon">🎯</span>
+                        <div class="cost-info">
+                            <strong>Filtered Search</strong>
+                            <span>50 coins</span>
+                        </div>
+                        <p>Top 10 list for specific cuisine or preferences</p>
+                    </div>
+                    <div class="cost-item">
+                        <span class="cost-icon">➕</span>
+                        <div class="cost-info">
+                            <strong>Find More</strong>
+                            <span>25 coins</span>
+                        </div>
+                        <p>Add 5 more restaurants to your current guide</p>
+                    </div>
+                </div>
+                <p class="pricing-note">💡 Unused coins don't expire. Plans renew monthly on your billing date.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Social</h4>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">TikTok</a></li>
+                    <li><a href="#">X (Twitter)</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Your Local Guide. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <div id="toast-container"></div>
+    <script type="module" src="/main.js"></script>
+</body>
+</html>

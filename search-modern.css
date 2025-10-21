@@ -1,0 +1,874 @@
+/* ===================================
+   SEARCH PAGE - MINIMAL & CLEAN
+   =================================== */
+
+/* Search Panel */
+.modern-search-panel {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 3rem 1rem;
+    background: white;
+}
+
+.search-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.search-main-title {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 0.5rem 0;
+}
+
+.search-subtitle {
+    font-size: 1rem;
+    color: #6a6a6a;
+    margin: 0;
+    font-weight: 400;
+}
+
+#search-form {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Search Sections */
+.search-section {
+    background: linear-gradient(135deg, #fafafa 0%, #ffffff 100%);
+    border: none;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+}
+
+.search-section:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(94, 67, 243, 0.12);
+}
+
+.search-section:focus-within {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(94, 67, 243, 0.15);
+}
+
+/* Section Icon & Content */
+.section-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+    display: block;
+    animation: gentleFloat 3s ease-in-out infinite;
+}
+
+.search-section[data-section="location"] .section-icon {
+    animation-delay: 0s;
+}
+
+.search-section[data-section="preferences"] .section-icon {
+    animation-delay: 0.5s;
+}
+
+.search-section[data-section="filters"] .section-icon {
+    animation-delay: 1s;
+}
+
+@keyframes gentleFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.section-content {
+    width: 100%;
+}
+
+.search-section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 1rem 0;
+    color: #1a1a1a;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.optional-badge {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: #9a9a9a;
+    background: #f5f5f5;
+    padding: 0.2rem 0.5rem;
+    border-radius: 10px;
+}
+
+/* Modern Input Styling */
+.modern-input {
+    width: 100%;
+    font-size: 1rem;
+    padding: 0.875rem 1rem;
+    border: none;
+    border-radius: 8px;
+    background: white;
+    color: #1a1a1a;
+    transition: all 0.2s ease;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    box-sizing: border-box;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.modern-input::placeholder {
+    color: #9a9a9a;
+}
+
+.modern-input:hover {
+    box-shadow: 0 2px 8px rgba(94, 67, 243, 0.15);
+    transform: translateY(-1px);
+}
+
+.modern-input:focus {
+    outline: none;
+    box-shadow: 0 4px 12px rgba(94, 67, 243, 0.2);
+    transform: translateY(-2px);
+}
+
+.form-group {
+    margin: 0;
+}
+
+.form-group label {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 500;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+    color: #4a4a4a;
+    display: block;
+}
+
+/* Filter Grid */
+.filter-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.filter-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Chip-based Selection */
+.chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.chip-option {
+    position: relative;
+    cursor: pointer;
+}
+
+.chip-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 20px;
+    background: white;
+    color: #4a4a4a;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    user-select: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.chip:hover {
+    background: #f8f7ff;
+    box-shadow: 0 2px 8px rgba(94, 67, 243, 0.15);
+    transform: translateY(-1px);
+}
+
+.chip-option input:checked + .chip {
+    background: #5E43F3;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(94, 67, 243, 0.3);
+    transform: scale(1.05);
+}
+
+.chip-option input:checked + .chip:hover {
+    background: #4d35d4;
+    box-shadow: 0 4px 16px rgba(94, 67, 243, 0.4);
+}
+
+/* Input with Location Button */
+.input-with-button {
+    position: relative;
+}
+
+.input-with-button .modern-input {
+    padding-right: 3.5rem;
+}
+
+.location-button {
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #5E43F3;
+    cursor: pointer;
+    padding: 0.625rem;
+    border-radius: 8px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.location-button:hover {
+    background: rgba(94, 67, 243, 0.1);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.location-button:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.location-button svg {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* Submit Container */
+.search-submit-container {
+    text-align: center;
+    padding: 1.5rem 0 0 0;
+}
+
+.search-submit-container.centered {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.search-submit-container .photoroom-cta.large {
+    width: 100%;
+    max-width: 400px;
+    font-size: 1rem;
+    padding: 1rem 2rem;
+}
+
+/* Quick Create Button in Location Section - Matches main CTA style */
+.quick-create-button {
+    width: 100%;
+    margin-top: 1rem;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%) !important;
+    color: white !important;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(94, 67, 243, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.quick-create-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.quick-create-button:hover::before {
+    left: 100%;
+}
+
+.quick-create-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(94, 67, 243, 0.35);
+}
+
+.quick-create-button:active {
+    transform: translateY(0);
+}
+
+.quick-create-button .button-arrow {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.2s;
+}
+
+.quick-create-button:hover .button-arrow {
+    transform: translateX(4px);
+}
+
+@media (min-width: 768px) {
+    .quick-create-button {
+        display: none; /* Hide on desktop since button at bottom is visible */
+    }
+}
+
+.search-submit-container .button-arrow {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.2s;
+}
+
+.search-submit-container .photoroom-cta.large:hover .button-arrow {
+    transform: translateX(4px);
+}
+
+.submit-note {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: #9a9a9a;
+}
+
+/* Location Message */
+.location-message {
+    color: #16a34a;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-top: 0.75rem;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    animation: fadeIn 0.3s ease;
+}
+
+.location-message::before {
+    content: '✓';
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    background: #16a34a;
+    color: white;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* Responsive Design - Mobile First */
+@media (max-width: 768px) {
+    .modern-search-panel {
+        padding: 2rem 1rem;
+    }
+
+    .search-header {
+        margin-bottom: 2rem;
+    }
+
+    .search-section {
+        padding: 1.5rem;
+    }
+
+    .chip {
+        padding: 0.5rem 0.875rem;
+        font-size: 0.8125rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .search-main-title {
+        font-size: 1.25rem;
+    }
+
+    .search-subtitle {
+        font-size: 0.9rem;
+    }
+}
+
+/* Loading State */
+#search-submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+#search-submit-button.loading {
+    position: relative;
+    color: transparent;
+}
+
+#search-submit-button.loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    margin-left: -10px;
+    margin-top: -10px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ===================================
+   RESULTS SECTION - PHOTOROOM AESTHETIC
+   =================================== */
+
+#results-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 1rem;
+}
+
+.results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.results-header h2 {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0;
+}
+
+.results-header-actions {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+/* Clean button styling */
+.button-secondary {
+    background-color: white;
+    color: #4a4a4a;
+    border: 1px solid #e5e5e5;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.625rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.button-secondary:hover:not(:disabled) {
+    background-color: #fafafa;
+    border-color: #d0d0d0;
+}
+
+.button-primary {
+    background-color: #5E43F3;
+    color: white;
+    border: none;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.625rem 1.25rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(94, 67, 243, 0.2);
+}
+
+.button-primary:hover:not(:disabled) {
+    background-color: #4d35d4;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(94, 67, 243, 0.3);
+}
+
+.guide-description {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #4a4a4a;
+    margin-bottom: 2rem;
+}
+
+/* Restaurant cards */
+#guide-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.restaurant-card {
+    background: transparent;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0;
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.restaurant-card:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+    border-color: var(--google-blue);
+}
+
+/* Sources container */
+.sources-container {
+    margin-top: 3rem;
+    padding: 1.5rem;
+    background-color: #fafafa;
+    border-radius: 8px;
+    border: 1px solid #e5e5e5;
+}
+
+.sources-container h4 {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 0.75rem 0;
+}
+
+.sources-container p {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 0.875rem;
+    color: #4a4a4a;
+    margin: 0 0 1rem 0;
+}
+
+.sources-container ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sources-container li {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 0.875rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.sources-container li:last-child {
+    border-bottom: none;
+}
+
+/* Find more button */
+.find-more-container {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+#find-more-button {
+    background-color: white;
+    color: #5E43F3;
+    border: 1px solid #5E43F3;
+    font-weight: 600;
+}
+
+#find-more-button:hover:not(:disabled) {
+    background-color: rgba(94, 67, 243, 0.05);
+    transform: translateY(-1px);
+}
+
+/* Comments section */
+.comments-section {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e5e5e5;
+}
+
+.comments-section h3 {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 1.5rem 0;
+}
+
+.comment-input-container {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+#comment-input {
+    flex: 1;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 0.9rem;
+    padding: 0.875rem;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    background-color: white;
+    color: #1a1a1a;
+    resize: vertical;
+    min-height: 80px;
+    transition: all 0.2s;
+}
+
+#comment-input:focus {
+    outline: none;
+    border-color: #5E43F3;
+    box-shadow: 0 0 0 3px rgba(94, 67, 243, 0.1);
+}
+
+.comment-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .results-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .results-header-actions {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .restaurant-card {
+        padding: 1.25rem;
+    }
+}
+
+/* Progressive Loading UI */
+.progressive-loader {
+    padding: 3rem 2rem;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.loader-animation {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 2rem;
+    position: relative;
+}
+
+.loader-circle {
+    width: 100%;
+    height: 100%;
+    border: 4px solid #f0f0f0;
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loader-stages {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.loader-stage {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    opacity: 0.3;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.loader-stage::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(94, 67, 243, 0.05) 0%, rgba(94, 67, 243, 0.1) 100%);
+    transition: width 0.4s ease-out;
+}
+
+.loader-stage.active {
+    opacity: 1;
+    box-shadow: 0 4px 12px rgba(94, 67, 243, 0.15);
+}
+
+.loader-stage.active::before {
+    width: 100%;
+}
+
+.loader-stage.completed {
+    opacity: 0.7;
+}
+
+.loader-stage.completed::before {
+    width: 100%;
+    background: linear-gradient(90deg, rgba(94, 67, 243, 0.08) 0%, rgba(94, 67, 243, 0.12) 100%);
+}
+
+.loader-stage-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.loader-stage.active .loader-stage-icon {
+    animation: bounce 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes bounce {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-8px); }
+}
+
+.loader-stage-content {
+    flex: 1;
+    text-align: left;
+    position: relative;
+    z-index: 1;
+}
+
+.loader-stage-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 0.25rem 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.loader-stage-description {
+    font-size: 0.85rem;
+    color: #666;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.loader-stage-status {
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.loader-stage.completed .loader-stage-status {
+    color: #16a34a;
+    font-size: 1.5rem;
+}
+
+.loader-stage.active .loader-stage-status {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--primary-color);
+    border-top: 3px solid transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+.loader-main-message {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 0.5rem 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.loader-sub-message {
+    font-size: 0.95rem;
+    color: #666;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+@media (max-width: 768px) {
+    .progressive-loader {
+        padding: 2rem 1rem;
+    }
+    
+    .loader-stage {
+        padding: 0.875rem 1rem;
+        gap: 0.75rem;
+    }
+    
+    .loader-stage-icon {
+        font-size: 1.5rem;
+    }
+    
+    .loader-stage-title {
+        font-size: 0.9rem;
+    }
+    
+    .loader-stage-description {
+        font-size: 0.8rem;
+    }
+}
